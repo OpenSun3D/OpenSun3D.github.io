@@ -102,6 +102,49 @@
       #site-navigation.is-open { display: flex; }
     }
   </style>
+
+  <section class="section workshop-photos-section" id="photos">
+    <div class="container is-max-widescreen">
+      <h2 class="title has-text-centered">Some Impressions</h2>
+      <p class="has-text-centered workshop-photos-subtitle">Thank you to our speakers and to everyone who joined us!</p>
+      <div class="workshop-photos">
+        <a class="workshop-photo is-featured" href="./static/images/eccv26/eccv26_0268.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/eccv26/eccv26_0268.jpg" alt="Audience at the OpenSUN3D workshop at ECCV 2026" loading="eager" />
+        </a>
+        <a class="workshop-photo" href="./static/images/eccv26/eccv26_0270.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/eccv26/eccv26_0270.jpg" alt="View from the back of the workshop room during a keynote" loading="lazy" />
+        </a>
+        <a class="workshop-photo" href="./static/images/eccv26/eccv26_0263.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/eccv26/eccv26_0263.jpg" alt="Keynote talk: Modelling in an Ego-Sensed World" loading="lazy" />
+        </a>
+        <a class="workshop-photo" href="./static/images/eccv26/eccv26_0265.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/eccv26/eccv26_0265.jpg" alt="Keynote talk: Gemini for the Physical World" loading="lazy" />
+        </a>
+        <a class="workshop-photo" href="./static/images/eccv26/eccv26_0258.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/eccv26/eccv26_0258.jpg" alt="Audience during a keynote talk" loading="lazy" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .workshop-photos-section { padding-top: 0.5rem; padding-bottom: 2rem; }
+    .workshop-photos-subtitle { margin: -0.75rem 0 1.25rem; color: #4a4a4a; }
+    .workshop-photos {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .workshop-photo { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; }
+    .workshop-photo.is-featured { grid-row: span 2; aspect-ratio: auto; }
+    .workshop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .workshop-photo:hover img { transform: scale(1.03); }
+    @media screen and (max-width: 768px) {
+      .workshop-photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .workshop-photo.is-featured { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+    }
+  </style>
   
   <style>
     .announce-wrap { padding: 1.5rem 1.5rem 0; }
