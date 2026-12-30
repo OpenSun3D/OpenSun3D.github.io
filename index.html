@@ -332,16 +332,18 @@
   <section class="block" id="dates">
     <div class="wrap">
       <h2>Important Dates</h2>
-      <p class="lead">Dates for the paper track and the challenge will be announced soon.</p>
+      <p class="lead">The 2027 paper schedule is tentative. All paper deadlines are at 23:59 Anywhere on Earth (AoE, UTC−12). Challenge dates will be announced separately.</p>
       <div class="dates">
         <div class="track">
           <h3>Paper track</h3>
           <ol class="timeline">
-            <li><time>TBA</time><span>Submissions open</span></li>
-            <li class="key"><time>TBA</time><span>Submission deadline</span></li>
-            <li><time>TBA</time><span>Notification to authors</span></li>
-            <li><time>TBA</time><span>Metadata submission</span></li>
-            <li><time>TBA</time><span>Camera-ready deadline</span></li>
+            <li><time datetime="2027-02-01"><b>1</b> Feb</time><span>Submissions open</span></li>
+            <li class="key"><time datetime="2027-03-05"><b>5</b> Mar</time><span>Full paper deadline</span></li>
+            <li><time datetime="2027-03-24"><b>24</b> Mar</time><span>Full paper decisions</span></li>
+            <li><time datetime="2027-03-29"><b>29</b> Mar</time><span>Author metadata due for accepted full papers</span></li>
+            <li class="key"><time datetime="2027-04-15"><b>15</b> Apr</time><span>Extended abstract deadline</span></li>
+            <li><time datetime="2027-04-23"><b>23</b> Apr</time><span>Camera-ready full papers due</span></li>
+            <li><time datetime="2027-05-03"><b>3</b> May</time><span>Extended abstract decisions</span></li>
           </ol>
         </div>
         <div class="track">
@@ -400,11 +402,13 @@
         <div class="card">
           <div class="kicker">8 pages · In proceedings</div>
           <h3>Full papers</h3>
+          <p><a href="#dates">Tentative deadline · March 5, 2027</a></p>
           <p>Novel work that is not published or under review elsewhere. Accepted papers appear in the CVF workshop proceedings and are presented at the poster session.</p>
         </div>
         <div class="card">
           <div class="kicker">4 pages · Not in proceedings</div>
           <h3>Extended abstracts</h3>
+          <p><a href="#dates">Tentative deadline · April 15, 2027</a></p>
           <p>Novel or previously published work. Accepted abstracts are presented at the poster session.</p>
         </div>
       </div>
@@ -504,7 +508,8 @@
       toggle.setAttribute("aria-expanded", "false");
     }));
     // Dates: fade what has passed and mark the next one in each track
-    const today = new Date().toLocaleDateString("en-CA");
+    // Use the AoE calendar day regardless of the visitor’s time zone.
+    const today = new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString().slice(0, 10);
     document.querySelectorAll(".timeline").forEach((list) => {
       const items = [...list.children];
       const date = (li) => li.querySelector("time").getAttribute("datetime"); // missing while a date is TBA
